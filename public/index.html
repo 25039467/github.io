@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 Library Management System</h1>
+      <p>Manage books, members, and borrowings efficiently</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="books">Books</button>
+      <button class="tab-btn" data-tab="members">Members</button>
+      <button class="tab-btn" data-tab="borrowing">Borrowing</button>
+      <button class="tab-btn" data-tab="checkout">Checkout</button>
+    </nav>
+
+    <!-- ==================== BOOKS TAB ==================== -->
+    <section id="books" class="tab-content active">
+      <h2>Book Management</h2>
+      
+      <div class="form-section">
+        <h3>Add New Book</h3>
+        <form id="addBookForm">
+          <input type="text" id="bookTitle" placeholder="Book Title" required>
+          <input type="text" id="bookAuthor" placeholder="Author Name" required>
+          <input type="text" id="bookISBN" placeholder="ISBN" required>
+          <input type="number" id="bookQuantity" placeholder="Quantity" min="1" required>
+          <button type="submit" class="btn btn-primary">Add Book</button>
+        </form>
+        <div id="bookMessage" class="message"></div>
+      </div>
+
+      <div class="list-section">
+        <h3>All Books</h3>
+        <table id="booksTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>ISBN</th>
+              <th>Total Qty</th>
+              <th>Available</th>
+            </tr>
+          </thead>
+          <tbody id="booksBody">
+            <tr><td colspan="6">Loading books...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== MEMBERS TAB ==================== -->
+    <section id="members" class="tab-content">
+      <h2>Member Management</h2>
+      
+      <div class="form-section">
+        <h3>Add New Member</h3>
+        <form id="addMemberForm">
+          <input type="text" id="memberName" placeholder="Full Name" required>
+          <input type="email" id="memberEmail" placeholder="Email Address" required>
+          <input type="tel" id="memberPhone" placeholder="Phone Number" required>
+          <button type="submit" class="btn btn-primary">Add Member</button>
+        </form>
+        <div id="memberMessage" class="message"></div>
+      </div>
+
+      <div class="list-section">
+        <h3>All Members</h3>
+        <table id="membersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+            </tr>
+          </thead>
+          <tbody id="membersBody">
+            <tr><td colspan="4">Loading members...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== BORROWING TAB ==================== -->
+    <section id="borrowing" class="tab-content">
+      <h2>Borrowing Management</h2>
+      
+      <div class="form-section">
+        <h3>Borrow a Book</h3>
+        <form id="borrowForm">
+          <input type="number" id="borrowMemberId" placeholder="Member ID" required>
+          <input type="number" id="borrowBookId" placeholder="Book ID" required>
+          <input type="date" id="borrowDueDate" required>
+          <button type="submit" class="btn btn-primary">Borrow Book</button>
+        </form>
+        <div id="borrowMessage" class="message"></div>
+      </div>
+
+      <div class="form-section">
+        <h3>Return a Book</h3>
+        <form id="returnForm">
+          <input type="number" id="returnBorrowId" placeholder="Borrow ID" required>
+          <button type="submit" class="btn btn-success">Return Book</button>
+        </form>
+        <div id="returnMessage" class="message"></div>
+      </div>
+
+      <div class="list-section">
+        <h3>All Borrowings</h3>
+        <table id="borrowingsTable">
+          <thead>
+            <tr>
+              <th>Borrow ID</th>
+              <th>Member</th>
+              <th>Book Title</th>
+              <th>Author</th>
+              <th>Borrow Date</th>
+              <th>Due Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="borrowingsBody">
+            <tr><td colspan="8">Loading borrowings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== CHECKOUT TAB ==================== -->
+    <section id="checkout" class="tab-content">
+      <h2>Member Checkout</h2>
+      
+      <div class="form-section">
+        <h3>View Member's Checkout</h3>
+        <form id="checkoutForm">
+          <input type="number" id="checkoutMemberId" placeholder="Member ID" required>
+          <button type="submit" class="btn btn-primary">View Checkout</button>
+        </form>
+        <div id="checkoutMessage" class="message"></div>
+      </div>
+
+      <div class="list-section">
+        <h3>Checkout Details</h3>
+        <table id="checkoutTable">
+          <thead>
+            <tr>
+              <th>Borrow ID</th>
+              <th>Book Title</th>
+              <th>Author</th>
+              <th>Borrow Date</th>
+              <th>Due Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="checkoutBody">
+            <tr><td colspan="7">Select a member to view checkout</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
